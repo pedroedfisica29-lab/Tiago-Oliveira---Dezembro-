@@ -1,0 +1,12 @@
+TIAGO OLIVEIRA — APLICATIVO DE PREPARAÇÃO FÍSICA
+
+O pacote contém um aplicativo web instalável (PWA), não um APK Android.
+
+PARA INSTALAR NO ANDROID:
+1. Publique todos os arquivos desta pasta em uma hospedagem HTTPS (ex.: GitHub Pages).
+2. Abra o endereço publicado no Google Chrome do celular.
+3. Toque no menu ⋮ e escolha "Instalar app" ou "Adicionar à tela inicial".
+4. Confirme a instalação. O app abrirá em tela própria.
+
+O progresso, histórico e anotações são guardados no armazenamento local do navegador/aparelho.
+O pacote inclui o ciclo de quatro semanas, academia e campo, sem treino de movimentação específica de atacante.

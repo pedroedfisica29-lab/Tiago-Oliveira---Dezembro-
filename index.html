@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142d43"><meta name="description" content="Preparação física de Tiago Oliveira - ciclo de 4 semanas">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>Tiago Oliveira | Preparação Física</title>
+<style>
+:root{--navy:#142d43;--blue:#24516f;--bg:#f1f4f6;--card:#fff;--ink:#18242d;--muted:#687985;--line:#e2e8ec;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(140deg,var(--navy),var(--blue));color:white;padding:25px 17px 22px;border-radius:0 0 24px 24px}
+.wrap{max-width:760px;margin:auto;padding:0 14px 28px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#c4d9e7;font-weight:800}
+h1{font-size:27px;margin:7px 0 2px;letter-spacing:.3px}header p{margin:0;color:#d6e4ed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffff17;border:1px solid #ffffff2b;padding:10px;border-radius:13px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:#d7e5ee}
+nav{display:flex;gap:7px;padding:13px 0 2px;position:sticky;top:0;background:var(--bg);z-index:2}
+nav button,.btn{border:0;border-radius:11px;padding:11px 13px;font-weight:700;font-size:13px;background:#e4eaee;color:var(--navy);cursor:pointer}
+nav button{flex:1}nav button.active,.btn.primary{background:var(--navy);color:white}
+main{padding-top:12px}.view{display:none}.view.active{display:block}
+h2{font-size:19px;margin:12px 2px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}.weeks button{border:1px solid var(--line);border-radius:11px;padding:11px 4px;background:white;color:var(--navy);font-weight:800}.weeks button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.phase,.panel,.day,.exercise{background:var(--card);border:1px solid var(--line);border-radius:15px}.phase,.panel{padding:14px;margin:11px 0}.phase b{display:block;margin-bottom:4px}.days{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.day{padding:12px;text-align:left;cursor:pointer}.day.active{border:2px solid #315e7a;background:#edf3f6}.day b{display:block;font-size:14px}.day span{font-size:12px;color:var(--muted)}
+.session-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px}.pill{font-size:11px;font-weight:800;border-radius:20px;padding:5px 9px;background:#e8f0f5;color:#28516c}
+.exercise{padding:13px;margin:8px 0}.exercise-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.exercise strong{font-size:14px}.exercise small{display:block;color:var(--muted);margin-top:7px}.exercise input{width:19px;height:19px;accent-color:var(--green)}
+.progress{height:8px;background:#e4eaee;border-radius:20px;overflow:hidden;margin:9px 0}.bar{height:100%;background:var(--green);width:0}
+.notice{background:#fff7e8;border-left:4px solid #d49a35;border-radius:9px;padding:12px;font-size:13px;line-height:1.5}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.statbox{background:#edf1f4;border-radius:13px;padding:14px}.statbox b{font-size:25px;display:block}.statbox span{font-size:12px;color:var(--muted)}
+label{font-size:13px;font-weight:650;display:block;margin:13px 0 6px}select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;font:14px system-ui;color:var(--ink)}textarea{min-height:95px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.record{padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:white}.record small{display:block;color:var(--muted);margin-top:5px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 0}
+@media(min-width:600px){.days{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">PROGRAMA DE DESEMPENHO • CICLO DE 4 SEMANAS</div>
+<h1>TIAGO OLIVEIRA</h1><p>Preparação física para futebol</p>
+<div class="stats"><div class="stat"><b>31</b><span>ANOS</span></div><div class="stat"><b>73 kg</b><span>PESO</span></div><div class="stat"><b>1,80 m</b><span>ALTURA</span></div></div>
+</div></header>
+<div class="wrap">
+<nav><button class="active" data-tab="training">Treinos</button><button data-tab="progress">Evolução</button><button data-tab="history">Histórico</button></nav>
+<main>
+<section class="view active" id="training">
+<h2>Planejamento semanal</h2><p class="muted">Selecione a semana e o dia para visualizar os exercícios, séries, repetições e intervalos.</p>
+<div class="weeks" id="weeks"></div><div class="phase" id="phase"></div>
+<div class="days" id="days"></div>
+<div class="session-head"><div><h2 id="sessionTitle" style="margin:0">Segunda-feira</h2><div class="muted" id="sessionSub"></div></div><span class="pill" id="itemCount"></span></div>
+<div class="muted" id="sessionProgress"></div><div class="progress"><div class="bar" id="sessionBar"></div></div>
+<div id="exercises"></div>
+<div class="actions"><button class="btn primary" id="register">Registrar sessão</button></div>
+</section>
+<section class="view" id="progress">
+<h2>Evolução do atleta</h2><p class="muted">Acompanhe os exercícios marcados e registre a resposta do corpo ao treinamento.</p>
+<div class="statgrid"><div class="statbox"><b id="doneCount">0</b><span>Exercícios concluídos</span></div><div class="statbox"><b id="percent">0%</b><span>Progresso geral</span></div></div>
+<label for="knee">Desconforto nos joelhos</label><select id="knee"><option>Sem dor</option><option selected>Leve</option><option>Moderada</option><option>Forte</option></select>
+<label for="effort">Percepção de esforço</label><select id="effort"><option>Leve</option><option selected>Moderada</option><option>Alta</option></select>
+<label for="notes">Anotações de treino</label><textarea id="notes" placeholder="Cargas utilizadas, tempos, disposição e observações..."></textarea>
+<div class="actions"><button class="btn primary" id="saveEvaluation">Salvar avaliação</button></div>
+</section>
+<section class="view" id="history">
+<h2>Histórico de treinamento</h2><p class="muted">Sessões e avaliações registradas neste aparelho.</p><div id="historyList"></div><div class="actions"><button class="btn" id="clearHistory">Limpar histórico</button></div>
+</section>
+<div class="panel">
+<strong>Orientações para o personal trainer</strong>
+<p class="muted">Tiago relatou desconforto leve nos joelhos. Ajuste amplitude, carga e volume conforme a resposta individual. Se um exercício provocar dor, interrompa ou substitua. Não progrida para tiros máximos ou saltos intensos enquanto não houver boa tolerância aos estímulos.</p>
+<div class="notice"><b>Importante:</b> plano-base para ajuste individual. A intensidade e a progressão dependem da experiência, dos jogos e da recuperação do atleta. Realizar aquecimento antes das sessões.</div>
+</div>
+</main><footer>Tiago Oliveira • Preparação física • Plano inicial de 4 semanas</footer>
+</div>
+<script>
+const base=[
+[
+["Segunda","Academia","Força inferior e core",[["Agachamento até amplitude confortável","3 × 10","90 s"],["Terra romeno","3 × 10","90 s"],["Mesa flexora","3 × 12","60 s"],["Elevação pélvica","3 × 12","60 s"],["Prancha","3 × 30 s","45 s"]]],
+["Terça","Campo","Aceleração e velocidade",[["Aquecimento dinâmico","10 min","—"],["Técnica de corrida","3 × 20 m","45 s"],["Aceleração a 60–70%","5 × 10 m","90 s"],["Corrida moderada","4 × 40 m","60 s"]]],
+["Quarta","Academia","Membros superiores e estabilidade",[["Supino reto","3 × 10","60 s"],["Remada baixa","3 × 10","60 s"],["Puxada frontal","3 × 10","60 s"],["Desenvolvimento com halteres","2 × 10","60 s"],["Prancha lateral","3 × 20 s","45 s"]]],
+["Quinta","Campo","Resistência aeróbica",[["Aquecimento leve","8 min","—"],["Corrida leve e contínua","15 min","—"],["Caminhada","5 min","—"],["Mobilidade","5 min","—"]]],
+["Sexta","Academia","Força geral",[["Leg press moderado","3 × 10","90 s"],["Step-up baixo, se confortável","2 × 8 por perna","60 s"],["Supino com halteres","3 × 10","60 s"],["Remada unilateral","3 × 10","60 s"],["Pallof press","3 × 10 por lado","45 s"]]],
+["Sábado","Recuperação","Atividade leve",[["Bicicleta leve ou caminhada","15 min","—"],["Mobilidade de quadril e tornozelo","5 min","—"],["Alongamentos leves","5 min","—"]]],
+["Domingo","Descanso","Recuperação",[["Descanso","Livre","—"]]]
+],
+[
+["Segunda","Academia","Desenvolvimento de força",[["Agachamento confortável","3 × 10","90 s"],["Terra romeno","3 × 10","90 s"],["Mesa flexora","3 × 12","60 s"],["Elevação pélvica","3 × 12","60 s"],["Prancha","3 × 35 s","45 s"]]],
+["Terça","Campo","Aceleração progressiva",[["Aquecimento dinâmico","10 min","—"],["Técnica de corrida","3 × 20 m","45 s"],["Aceleração a 70–75%","6 × 10 m","90–120 s"],["Corrida moderada","4 × 50 m","60 s"]]],
+["Quarta","Academia","Superiores e estabilidade",[["Supino reto","3 × 10","60 s"],["Remada baixa","3 × 10","60 s"],["Puxada frontal","3 × 10","60 s"],["Desenvolvimento com halteres","3 × 10","60 s"],["Prancha lateral","3 × 25 s","45 s"]]],
+["Quinta","Campo","Resistência aeróbica",[["Aquecimento leve","8 min","—"],["Corrida leve e contínua","18 min","—"],["Caminhada","4 min","—"],["Mobilidade","5 min","—"]]],
+["Sexta","Academia","Força geral e velocidade controlada",[["Leg press moderado","3 × 10","90 s"],["Step-up baixo, se confortável","3 × 8 por perna","60 s"],["Supino com halteres","3 × 10","60 s"],["Remada unilateral","3 × 10","60 s"],["Pallof press","3 × 12 por lado","45 s"]]],
+["Sábado","Recuperação","Atividade leve",[["Bicicleta leve ou caminhada","15–20 min","—"],["Mobilidade","8 min","—"]]],
+["Domingo","Descanso","Recuperação",[["Descanso","Livre","—"]]]
+],
+[
+["Segunda","Academia","Força com intenção de velocidade",[["Agachamento confortável","3 × 8","90 s"],["Terra romeno","3 × 8","90 s"],["Mesa flexora","3 × 10","60 s"],["Elevação pélvica","3 × 10","60 s"],["Prancha","3 × 40 s","45 s"]]],
+["Terça","Campo","Aceleração e velocidade",[["Aquecimento dinâmico","10 min","—"],["Técnica de corrida","3 × 20 m","45 s"],["Aceleração a 75–80%","5 × 15 m","120 s"],["Corrida moderada","4 × 60 m","75 s"]]],
+["Quarta","Academia","Superiores e estabilidade",[["Supino reto","3 × 8","75 s"],["Remada baixa","3 × 10","60 s"],["Puxada frontal","3 × 10","60 s"],["Desenvolvimento com halteres","3 × 8","60 s"],["Prancha lateral","3 × 30 s","45 s"]]],
+["Quinta","Campo","Resistência intervalada",[["Aquecimento leve","10 min","—"],["Corrida moderada","5 × 2 min","1 min caminhada"],["Desaceleração gradual","5 min","—"],["Mobilidade","5 min","—"]]],
+["Sexta","Academia","Força geral e potência controlada",[["Leg press moderado","3 × 8","90 s"],["Step-up baixo, se confortável","2 × 8 por perna","60 s"],["Supino com halteres","3 × 8","60 s"],["Remada unilateral","3 × 10","60 s"],["Pallof press","3 × 12 por lado","45 s"]]],
+["Sábado","Recuperação","Atividade leve",[["Bicicleta leve ou caminhada","15 min","—"],["Mobilidade","8 min","—"]]],
+["Domingo","Descanso","Recuperação",[["Descanso","Livre","—"]]]
+],
+[
+["Segunda","Academia","Consolidação de força",[["Agachamento confortável","2 × 8","90 s"],["Terra romeno","2 × 10","90 s"],["Mesa flexora","2 × 10","60 s"],["Elevação pélvica","2 × 10","60 s"],["Prancha","2 × 30 s","45 s"]]],
+["Terça","Campo","Velocidade controlada",[["Aquecimento dinâmico","10 min","—"],["Técnica de corrida","2 × 20 m","45 s"],["Aceleração a 70–75%","4 × 10 m","120 s"],["Corrida leve","3 × 40 m","60 s"]]],
+["Quarta","Academia","Superiores e estabilidade",[["Supino reto","2 × 10","60 s"],["Remada baixa","2 × 10","60 s"],["Puxada frontal","2 × 10","60 s"],["Desenvolvimento com halteres","2 × 10","60 s"],["Prancha lateral","2 × 20 s","45 s"]]],
+["Quinta","Campo","Resistência leve",[["Aquecimento","8 min","—"],["Corrida leve e contínua","12–15 min","—"],["Caminhada","5 min","—"],["Mobilidade","5 min","—"]]],
+["Sexta","Academia","Força geral com volume reduzido",[["Leg press leve","2 × 10","90 s"],["Mesa flexora","2 × 12","60 s"],["Supino com halteres","2 × 10","60 s"],["Remada unilateral","2 × 10","60 s"],["Pallof press","2 × 10 por lado","45 s"]]],
+["Sábado","Recuperação","Recuperação ativa",[["Caminhada leve","15 min","—"],["Mobilidade confortável","8 min","—"]]],
+["Domingo","Descanso","Recuperação",[["Descanso","Livre","—"]]]
+]
+];
+const phases=["Adaptação: aprender os movimentos e estabelecer a base física.","Desenvolvimento: aumentar gradualmente o volume sem perder a técnica.","Intensificação: progredir com cautela na carga e na velocidade.","Consolidação: reduzir o volume e consolidar a recuperação."];
+let week=0,day=0,checks=JSON.parse(localStorage.getItem("to_checks")||"{}"),history=JSON.parse(localStorage.getItem("to_history")||"[]");
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("to_checks",JSON.stringify(checks));localStorage.setItem("to_history",JSON.stringify(history));}
+function render(){
+ $("weeks").innerHTML=[0,1,2,3].map(i=>`<button class="${i===week?'active':''}" data-week="${i}">SEM ${i+1}</button>`).join("");
+ $("weeks").querySelectorAll("button").forEach(b=>b.onclick=()=>{week=+b.dataset.week;day=0;render()});
+ $("phase").innerHTML=`<b>Semana ${week+1} — ${["Adaptação","Desenvolvimento","Intensificação","Consolidação"][week]}</b><span class="muted">${phases[week]}</span>`;
+ $("days").innerHTML=base[week].map((d,i)=>`<button class="day ${i===day?'active':''}" data-day="${i}"><b>${d[0]}</b><span>${d[1]} • ${d[2]}</span></button>`).join("");
+ $("days").querySelectorAll("button").forEach(b=>b.onclick=()=>{day=+b.dataset.day;render()});
+ const d=base[week][day],items=d[3],done=items.filter((x,i)=>checks[`${week}-${day}-${i}`]).length;
+ $("sessionTitle").textContent=d[0];$("sessionSub").textContent=d[1]+" • "+d[2];$("itemCount").textContent=items.length+" itens";
+ $("sessionProgress").textContent=`${done} de ${items.length} itens marcados`;
+ $("sessionBar").style.width=(done/items.length*100)+"%";
+ $("exercises").innerHTML=items.map((x,i)=>`<div class="exercise"><div class="exercise-top"><strong>${i+1}. ${x[0]}</strong><input type="checkbox" data-ex="${i}" ${checks[`${week}-${day}-${i}`]?'checked':''} aria-label="Concluído"></div><small>Volume: <b>${x[1]}</b>　•　Intervalo: <b>${x[2]}</b></small></div>`).join("");
+ $("exercises").querySelectorAll("input").forEach(el=>el.onchange=()=>{checks[`${week}-${day}-${el.dataset.ex}`]=el.checked;save();render()});
+ const all=Object.values(checks).filter(Boolean).length,possible=base.flat().reduce((n,d)=>n+d[3].length,0);
+ $("doneCount").textContent=all;$("percent").textContent=Math.round(all/possible*100)+"%";
+ $("historyList").innerHTML=history.length?history.map(h=>`<div class="record"><b>${h.title}</b><small>${h.detail}</small></div>`).join(""):'<p class="muted">Nenhum registro ainda. Registre uma sessão ou avaliação para acompanhar o histórico.</p>';
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(""+b.dataset.tab).classList.add("active");render()});
+$("register").onclick=()=>{const d=base[week][day],done=d[3].filter((x,i)=>checks[`${week}-${day}-${i}`]).length;history.unshift({title:`Semana ${week+1} • ${d[0]}`,detail:`${d[1]} — ${d[2]} • ${done}/${d[3].length} itens marcados`});save();render();alert("Sessão registrada no histórico.")};
+$("saveEvaluation").onclick=()=>{history.unshift({title:`Avaliação • Semana ${week+1}`,detail:`Joelhos: ${$("knee").value} • Esforço: ${$("effort").value} • ${$("notes").value||"Sem anotações"}`});$("notes").value="";save();render();alert("Avaliação salva.")};
+$("clearHistory").onclick=()=>{if(confirm("Apagar todo o histórico?")){history=[];save();render()}};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
+</script></body></html>

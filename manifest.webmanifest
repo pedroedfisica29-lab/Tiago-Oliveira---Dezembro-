@@ -1,0 +1,18 @@
+{
+  "name": "Tiago Oliveira - Preparação Física",
+  "short_name": "Tiago Oliveira",
+  "description": "Aplicativo de preparação física com ciclo de quatro semanas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f4f6",
+  "theme_color": "#142d43",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
